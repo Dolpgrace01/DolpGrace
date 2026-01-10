@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MadridHub | Real Madrid Excellence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            --madrid-gold: #c6a355;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
+            --ivory: #ffffff;
+            --obsidian: #121212;
+        }
+
+        body { margin: 0; font-family: 'Cinzel', serif; background: #fafafa; }
+
+        /* Navigation */
+        .premium-nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 25px 0; z-index: 2000; transition: 0.4s;
+            background: rgba(255,255,255,0);
+        }
+
+        .premium-nav.scrolled {
+            background: white; padding: 15px 0;
+            border-bottom: 3px solid var(--madrid-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-link { text-decoration: none; color: white; font-weight: bold; letter-spacing: 2px; font-size: 0.8rem; transition: 0.3s; }
+        .premium-nav.scrolled .nav-link { color: var(--obsidian); }
+
+        .seal-circle {
+            width: 70px; height: 70px; background: var(--obsidian);
+            border: 2px solid var(--madrid-gold); border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .m-letter { font-size: 1.8rem; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Hero */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1540744323506-493e397384f1?auto=format&fit=crop&w=1600');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+
+        /* Tiles */
+        .hub-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; padding: 40px; max-width: 1300px; margin: -60px auto 100px;
+        }
+
+        .luxury-tile {
+            height: 350px; background: var(--obsidian); border: 1px solid var(--madrid-gold);
+            position: relative; overflow: hidden; cursor: pointer; transition: 0.4s;
+        }
+
+        .luxury-tile:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(198, 163, 85, 0.2); }
+
+        .tile-content {
+            position: absolute; bottom: 0; width: 100%;
+            background: white; padding: 25px; box-sizing: border-box;
+            border-top: 4px solid var(--madrid-gold);
+        }
+
+        .tile-content i { color: var(--madrid-gold); font-size: 1.5rem; }
+        .tile-content h3 { margin: 10px 0 5px; color: var(--obsidian); text-transform: uppercase; }
+        .tile-content p { margin: 0; color: #666; font-size: 0.8rem; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <nav class="premium-nav" id="mainNav">
+        <div style="display:flex; gap:30px;">
+            <a href="#" class="nav-link">History</a>
+            <a href="#" class="nav-link">Bernabéu</a>
+        </div>
+        <div class="nav-logo">
+            <div class="seal-circle">
+                <span class="m-letter">M</span>
+            </div>
+        </div>
+        <div style="display:flex; gap:30px;">
+            <a href="#" class="nav-link">Squad</a>
+            <a href="#" class="nav-link">Fans</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <h1>MadridHub</h1>
+            <p>The Digital Home of World Royalty</p>
+        </div>
+    </header>
+
+    <main class="hub-grid">
+        <div class="luxury-tile" onclick="navigateTo('history')">
+            <div class="tile-content"><i class="ph-fill ph-scroll"></i><h3>Foundation</h3><p>The birth of a 1902 legend.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('stadium')">
+            <div class="tile-content"><i class="ph-fill ph-stadium"></i><h3>Bernabéu</h3><p>The 360° Modern Temple.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('squad')">
+            <div class="tile-content"><i class="ph-fill ph-users-three"></i><h3>First Team</h3><p>The New Galáctico Era.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('trophies')">
+            <div class="tile-content"><i class="ph-fill ph-trophy"></i><h3>Trophy Room</h3><p>Home of 15 UCL Titles.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('legends')">
+            <div class="tile-content"><i class="ph-fill ph-star"></i><h3>Hall of Fame</h3><p>Icons from Di Stéfano to CR7.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('fans')">
+            <div class="tile-content"><i class="ph-fill ph-heart"></i><h3>Madridistas</h3><p>A global family of millions.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('clasico')">
+            <div class="tile-content"><i class="ph-fill ph-sword"></i><h3>El Clásico</h3><p>The ultimate sporting rivalry.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('academy')">
+            <div class="tile-content"><i class="ph-fill ph-plant"></i><h3>La Fábrica</h3><p>Nurturing future stars.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('cibeles')">
+            <div class="tile-content"><i class="ph-fill ph-confetti"></i><h3>Cibeles</h3><p>Where the crowns are celebrated.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('leadership')">
+            <div class="tile-content"><i class="ph-fill ph-tie"></i><h3>Leadership</h3><p>The vision of Florentino Pérez.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('valdebebas')">
+            <div class="tile-content"><i class="ph-fill ph-buildings"></i><h3>Real Madrid City</h3><p>World-class training grounds.</p></div>
+        </div>
+        <div class="luxury-tile" onclick="navigateTo('museum')">
+            <div class="tile-content"><i class="ph-fill ph-camera"></i><h3>Digital Museum</h3><p>Exclusive historical archives.</p></div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        function navigateTo(id) {
+            window.location.href = `templates.html?category=${id}`;
+        }
+    </script>
+</body>
+</html>

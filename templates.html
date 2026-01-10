@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MadridHub | Full Details</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --madrid-gold: #c6a355; --obsidian: #121212; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: #fff; }
+        .header { padding: 40px; text-align: center; border-bottom: 2px solid var(--madrid-gold); background: var(--obsidian); color: white; }
+        .back-btn { position: absolute; left: 20px; top: 40px; background: var(--madrid-gold); border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+        .content-area { max-width: 900px; margin: 60px auto; padding: 0 20px; line-height: 1.8; font-size: 1.1rem; }
+        .gold-divider { width: 60px; height: 4px; background: var(--madrid-gold); margin: 20px auto; }
+        h1 { font-family: 'Cinzel', serif; letter-spacing: 2px; }
+        strong { color: var(--madrid-gold); }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <button class="back-btn" onclick="history.back()">< BACK</button>
+        <i id="mainIcon" class="ph-fill" style="font-size: 3rem; color: var(--madrid-gold);"></i>
+        <h1 id="pageTitle"> Loading Content...</h1>
+        <div class="gold-divider"></div>
+    </header>
+
+    <article class="content-area" id="aiContent"></article>
+
+    <script>
+        const contentData = {
+            stadium: {
+                title: "Santiago Bernabéu: The Temple",
+                icon: "ph-stadium",
+                text: "The new Santiago Bernabéu is a feat of <strong>engineering genius</strong>. It features a fully retractable pitch stored in a 30m deep hypogeum to allow for multi-purpose events. Its wrap-around skin projections and 360-degree LED screen make it the most advanced stadium in world football."
+            },
+            history: {
+                title: "1902: Foundation & Royalty",
+                icon: "ph-scroll",
+                text: "Founded in 1902 as Madrid Football Club, the club was granted the title <strong>'Real'</strong> (Royal) by King Alfonso XIII in 1920. It has since become the most successful club in history, winning FIFA's Club of the Century award."
+              
+            
+            },
+            squad: {
+                title: "The Galáctico Legacy",
+                icon: "ph-users-three",
+                text: "The current first team features global superstars like <strong>Kylian Mbappé</strong>, <strong>Jude Bellingham</strong>, and <strong>Vinícius Júnior</strong>. Managed by Carlo Ancelotti, this squad continues the tradition of winning with flair and dominance."
+            },
+            trophies: {
+                title: "The Kings of Europe",
+                icon: "ph-trophy",
+                text: "Real Madrid holds a record <strong>15 UEFA Champions League titles</strong>. The trophy room is the most decorated in sports history, featuring a permanent collection of European Cups, La Liga titles, and Club World Cups."
+            }
+            // Add more keys (fans, clasico, etc.) following this format!
+        };
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('category');
+            const data = contentData[cat] || { title: "Details", icon: "ph-info", text: "Additional AI content is being generated for this section..." };
+            
+            document.getElementById('pageTitle').innerText = data.title;
+            document.getElementById('mainIcon').classList.add(data.icon);
+            document.getElementById('aiContent').innerHTML = data.text;
+        };
+    </script>
+</body>
+</html>
